@@ -4,6 +4,7 @@ public class playerController : MonoBehaviour
 {
     public float speed = 15f;
     public GameObject player;
+    [SerializeField] GameObject moveParticle;
 
     void Update()
     {
@@ -14,6 +15,10 @@ public class playerController : MonoBehaviour
         if (move != Vector3.zero)
         {
             transform.up = direction;
+            moveParticle.SetActive(true);
+        } else
+        {
+            moveParticle.SetActive(false);
         }
     } 
 }
